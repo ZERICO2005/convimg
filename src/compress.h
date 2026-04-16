@@ -47,7 +47,7 @@ typedef enum
     COMPRESS_LZ4HC,
 } compress_mode_t;
 
-uint8_t *compress_array(uint8_t *data, size_t *size, compress_mode_t mode);
+uint8_t *compress_array(const uint8_t *data, size_t *size, compress_mode_t mode);
 
 #ifdef __cplusplus
 }

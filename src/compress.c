@@ -42,7 +42,7 @@
 
 #define LZ4_SIZE_PREFIX_BYTES 3
 
-static uint8_t *compress_zx7(void *data, size_t *size)
+static uint8_t *compress_zx7(const void *data, size_t *size)
 {
     uint8_t *compressed_data;
     int compressed_size;
@@ -72,7 +72,7 @@ static void compress_zx0_progress(int amount)
     LOG_INFO(" - Compressing Data (%d%%)\n", amount * 10);
 }
 
-static uint8_t *compress_zx0(void *data, size_t *size)
+static uint8_t *compress_zx0(const void *data, size_t *size)
 {
     uint8_t *compressed_data;
     int orig_size;
@@ -100,7 +100,7 @@ static uint8_t *compress_zx0(void *data, size_t *size)
     return compressed_data;
 }
 
-static uint8_t *compress_lz4_block(void *data, size_t *size, bool high_compression)
+static uint8_t *compress_lz4_block(const void *data, size_t *size, bool high_compression)
 {
     uint8_t *compressed_data;
     const char *input;
@@ -170,17 +170,17 @@ static uint8_t *compress_lz4_block(void *data, size_t *size, bool high_compressi
     return compressed_data;
 }
 
-static uint8_t *compress_lz4(void *data, size_t *size)
+static uint8_t *compress_lz4(const void *data, size_t *size)
 {
     return compress_lz4_block(data, size, false);
 }
 
-static uint8_t *compress_lz4hc(void *data, size_t *size)
+static uint8_t *compress_lz4hc(const void *data, size_t *size)
 {
     return compress_lz4_block(data, size, true);
 }
 
-uint8_t *compress_array(uint8_t *data, size_t *size, compress_mode_t mode)
+uint8_t *compress_array(const uint8_t *data, size_t *size, compress_mode_t mode)
 {
     switch (mode)
     {
