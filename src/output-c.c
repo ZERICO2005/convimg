@@ -38,6 +38,16 @@
 #include <errno.h>
 #include <string.h>
 
+static const char *output_sprite_type(const struct output *output, bool rlet)
+{
+    if (output->graphy)
+    {
+        return rlet ? "gfy_rletsprite_t" : "gfy_sprite_t";
+    }
+
+    return rlet ? "gfx_rletsprite_t" : "gfx_sprite_t";
+}
+
 static int output_c_array(unsigned char *arr, uint32_t size, FILE *fdo)
 {
     for (uint32_t i = 0; i < size; ++i)
@@ -114,7 +124,7 @@ int output_c_image(struct output *output, const struct image *image)
             fprintf(fdh, "#define %s ((%s%s*)%s_data)\n",
                 image->name,
                 output->constant,
-                image->rlet ? "gfx_rletsprite_t" : "gfx_sprite_t",
+                output_sprite_type(output, image->rlet),
                 image->name);
         }
 
@@ -222,7 +232,7 @@ int output_c_tileset(struct output *output, const struct tileset *tileset)
                     tileset->image.name,
                     i,
                     output->constant,
-                    tileset->rlet ? "gfx_rletsprite_t" : "gfx_sprite_t",
+                    output_sprite_type(output, tileset->rlet),
                     tileset->image.name,
                     i);
             }
@@ -255,7 +265,7 @@ int output_c_tileset(struct output *output, const struct tileset *tileset)
                 fprintf(fdh, "#define %s_tiles ((%s%s**)%s_tiles_data)\n",
                     tileset->image.name,
                     output->constant,
-                    tileset->rlet ? "gfx_rletsprite_t" : "gfx_sprite_t",
+                    output_sprite_type(output, tileset->rlet),
                     tileset->image.name);
             }
             

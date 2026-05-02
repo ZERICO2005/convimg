@@ -38,6 +38,16 @@
 #include <string.h>
 #include <errno.h>
 
+static const char *output_sprite_type(const struct output *output, bool rlet)
+{
+    if (output->graphy)
+    {
+        return rlet ? "gfy_rletsprite_t" : "gfy_sprite_t";
+    }
+
+    return rlet ? "gfx_rletsprite_t" : "gfx_sprite_t";
+}
+
 static int validate_data_size(struct appvar *appvar, int adding)
 {
     if (appvar->size + adding >= APPVAR_MAX_BEFORE_COMPRESSION_SIZE)
@@ -422,7 +432,7 @@ static void output_appvar_c_include_file_converts(struct output *output, FILE *f
                 {
                     fprintf(fdh, "#define %s ((%s*)%s_appvar[%u])\n",
                         image->name,
-                        image->rlet ? "gfx_rletsprite_t" : "gfx_sprite_t",
+                        output_sprite_type(output, image->rlet),
                         output->appvar.name,
                         *index);
                 }
@@ -483,7 +493,7 @@ static void output_appvar_c_include_file_converts(struct output *output, FILE *f
                 {
                     fprintf(fdh, "#define %s_tiles ((%s**)%s_tiles_data)\n",
                         tileset->image.name,
-                        tileset->image.rlet ? "gfx_rletsprite_t" : "gfx_sprite_t",
+                        output_sprite_type(output, tileset->image.rlet),
                         tileset->image.name);
 
                     for (uint32_t l = 0; l < tileset->nr_tiles; l++)
@@ -491,7 +501,7 @@ static void output_appvar_c_include_file_converts(struct output *output, FILE *f
                         fprintf(fdh, "#define %s_tile_%u ((%s*)%s_tiles_data[%u])\n",
                         tileset->image.name,
                         l,
-                        tileset->image.rlet ? "gfx_rletsprite_t" : "gfx_sprite_t",
+                        output_sprite_type(output, tileset->image.rlet),
                         tileset->image.name,
                         l);
                     }

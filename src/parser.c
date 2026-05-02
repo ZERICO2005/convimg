@@ -239,6 +239,7 @@ static struct output *parser_alloc_output(struct yaml *yaml, void *type)
 
 static int parser_init(struct yaml *yaml)
 {
+    yaml->graphy = false;
     yaml->palettes = NULL;
     yaml->converts = NULL;
     yaml->outputs = NULL;
@@ -1544,6 +1545,8 @@ static int parser_validate(struct yaml *yaml)
     {
         struct convert *convert = yaml->converts[i];
 
+        convert->graphy = yaml->graphy;
+
         if (convert->style == CONVERT_STYLE_DIRECT)
         {
             if (convert->bpp != BPP_8)
@@ -1591,6 +1594,8 @@ static int parser_validate(struct yaml *yaml)
     for (i = 0; i < yaml->nr_outputs; ++i)
     {
         struct output *output = yaml->outputs[i];
+
+        output->graphy = yaml->graphy;
 
         if (output->directory != NULL && output->include_file != NULL)
         {
@@ -1648,6 +1653,16 @@ static int parse_yaml(struct yaml *yaml, yaml_document_t *doc)
         else if (parse_str_cmp("outputs", keyn->data.scalar.value))
         {
             ret = parse_outputs(yaml, doc, valuen);
+        }
+        else if (parse_str_cmp("graphy", keyn->data.scalar.value))
+        {
+            yaml->graphy = parse_str_bool(valuen->data.scalar.value);
+            ret = 0;
+        }
+        else if (parse_str_cmp("graphx", keyn->data.scalar.value))
+        {
+            yaml->graphy = !parse_str_bool(valuen->data.scalar.value);
+            ret = 0;
         }
         else
         {

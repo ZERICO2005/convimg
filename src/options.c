@@ -103,6 +103,12 @@ static void options_show(const char *prgm)
     LOG_PRINT("\n");
     LOG_PRINT("--------------------------------------------------------------------------------\n");
     LOG_PRINT("\n");
+    LOG_PRINT("graphy:\n");
+    LOG_PRINT("    Optional global flag. When set to \'true\', convimg applies the final\n");
+    LOG_PRINT("    GraphY sprite transpose automatically and emits GraphY sprite types in C\n");
+    LOG_PRINT("    outputs. This avoids needing per-convert GraphY-specific rotate/flip\n");
+    LOG_PRINT("    workarounds.\n");
+    LOG_PRINT("\n");
     LOG_PRINT("palettes:\n");
     LOG_PRINT("    The YAML palettes section constists of a list of different palettes to be\n");
     LOG_PRINT("    generated. List entires start with the name of the palette to create.\n");

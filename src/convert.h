@@ -79,6 +79,7 @@ struct convert
     color_format_t color_fmt;
     uint32_t quantize_speed;
     float dither;
+    bool graphy;
     uint32_t rotate;
     convert_width_height_t width_height;
     bool flip_x;

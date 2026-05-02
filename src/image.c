@@ -117,6 +117,7 @@ void image_init(struct image *image, const char *path)
     image->rotate = 0;
     image->flip_x = false;
     image->flip_y = false;
+    image->swap_width_height = false;
     image->compressed = false;
     image->uncompressed_size = 0;
     image->transparent_index = 0;

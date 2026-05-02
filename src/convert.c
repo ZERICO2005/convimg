@@ -46,6 +46,31 @@ struct conv
     struct image *image;
 };
 
+static bool convert_should_swap_width_height(const struct convert *convert)
+{
+    bool swap = convert->width_height == CONVERT_SWAP_WIDTH_HEIGHT;
+
+    return convert->graphy ? !swap : swap;
+}
+
+static bool convert_apply_graphy_transform(struct image *image)
+{
+    uint32_t width = image->width;
+    uint32_t height = image->height;
+
+    image_flip_x((uint32_t *)image->data, width, height);
+
+    if (image_rotate_90((uint32_t *)image->data, width, height))
+    {
+        return false;
+    }
+
+    image->width = height;
+    image->height = width;
+
+    return true;
+}
+
 struct convert *convert_alloc(void)
 {
     struct convert *convert = memory_alloc(sizeof(struct convert));
@@ -71,6 +96,7 @@ struct convert *convert_alloc(void)
     convert->palette_name = NULL;
     convert->quantize_speed = CONVERT_DEFAULT_QUANTIZE_SPEED;
     convert->dither = 0;
+    convert->graphy = false;
     convert->rotate = 0;
     convert->flip_x = false;
     convert->flip_y = false;
@@ -357,7 +383,7 @@ static bool convert_image(struct convert *convert, struct image *image)
     if (convert->width_height == CONVERT_ADD_WIDTH_HEIGHT ||
         convert->width_height == CONVERT_SWAP_WIDTH_HEIGHT)
     {
-        if (image_add_width_and_height(image, convert->width_height == CONVERT_SWAP_WIDTH_HEIGHT))
+        if (image_add_width_and_height(image, convert_should_swap_width_height(convert)))
         {
             return false;
         }
@@ -390,7 +416,7 @@ static bool convert_image_thread(void *arg)
     image->rotate = convert->rotate;
     image->flip_x = convert->flip_x;
     image->flip_y = convert->flip_y;
-    image->swap_width_height = convert->width_height == CONVERT_SWAP_WIDTH_HEIGHT;
+    image->swap_width_height = convert_should_swap_width_height(convert);
     image->transparent_index = convert->transparent_index;
     image->rlet = convert->style == CONVERT_STYLE_RLET;
 
@@ -428,6 +454,11 @@ static bool convert_image_thread(void *arg)
     if (image_load(image))
     {
         return -1;
+    }
+
+    if (convert->graphy && !convert_apply_graphy_transform(image))
+    {
+        return false;
     }
 
     if (convert->width_height != CONVERT_NO_WIDTH_HEIGHT)
@@ -566,6 +597,11 @@ static bool convert_tileset(struct convert *convert, struct tileset *tileset)
                 break;
         }
 
+        if (convert->graphy && !convert_apply_graphy_transform(&tile))
+        {
+            goto error;
+        }
+
         x += tile_stride;
 
         if (x >= image_stride)
@@ -643,7 +679,7 @@ int convert_generate(struct convert *convert, struct palette **palettes, uint32_
         image->rotate = convert->rotate;
         image->flip_x = convert->flip_x;
         image->flip_y = convert->flip_y;
-        image->swap_width_height = convert->width_height == CONVERT_SWAP_WIDTH_HEIGHT;
+        image->swap_width_height = convert_should_swap_width_height(convert);
         image->transparent_index = convert->transparent_index;
         image->rlet = convert->style == CONVERT_STYLE_RLET;
 

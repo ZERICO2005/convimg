@@ -35,6 +35,8 @@ It primarily is used for the TI-84+CE and related calculator series, however can
         conversion, and output formatting. These components are broken down into
         different sections of a YAML file, shown below:
 
+            graphy: true               : Optional global GraphY output mode
+
             palettes:
               - name: mypalette           : Palette and name of palette
                 images: automatic         : Automatically get list of images
@@ -60,6 +62,28 @@ It primarily is used for the TI-84+CE and related calculator series, however can
     will be used for conversion - this can be overriden with the -i flag.
     The following describes each section of the YAML file in more detail, and
     the available options for conversion.
+
+    --------------------------------------------------------------------------------
+
+    graphy:
+        Optional global flag that adjusts sprite conversion for GraphY.
+
+         graphy: <bool>               : Applies a final GraphY transpose after
+                                      : the normal per-convert image transforms.
+                                      : This is equivalent to a final
+                                      : GraphY-oriented column-major rewrite
+                                      : without requiring per-convert
+                                      : 'flip-x: true' and 'rotate: 90'
+                                      : workarounds in the YAML.
+                                      : For 8bpp C outputs, generated sprite
+                                      : casts also use 'gfy_sprite_t' and
+                                      : 'gfy_rletsprite_t' instead of the GraphX
+                                      : types.
+                                      : Default is 'false'.
+
+         graphx: <bool>               : Inverse alias for 'graphy'. Using
+                                      : 'graphx: false' is equivalent to
+                                      : 'graphy: true'.
 
     --------------------------------------------------------------------------------
 
@@ -364,4 +388,3 @@ It primarily is used for the TI-84+CE and related calculator series, however can
             stb: (c) 2017 by Sean Barrett.
             lz4: (c) 2011-2020 by Yann Collet.
             zx0,zx7: (c) 2012-2022 by Einar Saukas.
-

@@ -92,6 +92,7 @@ struct output *output_alloc(void)
     output->order = OUTPUT_PALETTES_FIRST;
     output->format = OUTPUT_FORMAT_INVALID;
     output->constant = "";
+    output->graphy = false;
     output->appvar.archived = true;
     output->appvar.init = true;
     output->appvar.source = APPVAR_SOURCE_NONE;

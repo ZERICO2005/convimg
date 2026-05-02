@@ -35,6 +35,7 @@
 #include "convert.h"
 #include "output.h"
 
+#include <stdbool.h>
 #include <stdint.h>
 
 #ifdef __cplusplus
@@ -44,6 +45,7 @@ extern "C" {
 struct yaml
 {
     char *path;
+    bool graphy;
     struct palette **palettes;
     struct convert **converts;
     struct output **outputs;

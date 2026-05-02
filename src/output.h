@@ -70,6 +70,7 @@ struct output
     uint32_t nr_palettes;
     output_format_t format;
     const char *constant;
+    bool graphy;
     bool palette_sizes;
     compress_mode_t compress;
     struct appvar appvar;
